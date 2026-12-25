@@ -1,8 +1,8 @@
 {
     "name": "Equipment Downtime",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "summary": "Record when a machine stops and works again, and see downtime, availability, MTTR and MTBF in hours",
-    "category": "Supply Chain/Maintenance",
+    "category": "Manufacturing/Maintenance",
     "author": "Daniel Widjojo",
     "website": "https://danielwidjojo.dev",
     "support": "hello@danielwidjojo.dev",

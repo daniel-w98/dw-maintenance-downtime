@@ -1,6 +1,6 @@
 # Equipment Downtime
 
-Record when a machine stops and works again, and see downtime, availability, MTTR and MTBF in hours. Odoo 19, Community and Enterprise. Needs only the Maintenance app.
+Record when a machine stops and works again, and see downtime, availability, MTTR and MTBF in hours. Odoo 18, Community and Enterprise. Needs only the Maintenance app.
 
 It adds its own records. It does not change Odoo's MTBF and MTTR.
 
