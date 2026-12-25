@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_maintenance_stop_list" model="ir.ui.view">
+        <field name="name">dnw.maintenance.stop.list</field>
+        <field name="model">dnw.maintenance.stop</field>
+        <field name="arch" type="xml">
+            <list editable="top" decoration-danger="not date_end">
+                <field name="equipment_id" readonly="1"/>
+                <field name="request_id"/>
+                <field name="maintenance_type" readonly="1"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="hours" string="Hours" invisible="not date_end"/>
+                <field name="auto_closed" width="160px" optional="show"/>
+                <field name="category_id" readonly="1" optional="hide"/>
+                <field name="company_id" readonly="1" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_maintenance_stop_pivot" model="ir.ui.view">
+        <field name="name">dnw.maintenance.stop.pivot</field>
+        <field name="model">dnw.maintenance.stop</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="equipment_id" type="row"/>
+                <field name="date_start" interval="month" type="col"/>
+                <field name="hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_maintenance_stop_graph" model="ir.ui.view">
+        <field name="name">dnw.maintenance.stop.graph</field>
+        <field name="model">dnw.maintenance.stop</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date_start" interval="month"/>
+                <field name="maintenance_type"/>
+                <field name="hours" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_maintenance_stop_search" model="ir.ui.view">
+        <field name="name">dnw.maintenance.stop.search</field>
+        <field name="model">dnw.maintenance.stop</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="equipment_id"/>
+                <field name="request_id"/>
+                <field name="category_id"/>
+                <filter name="stopped" string="Stopped Now" domain="[('date_end', '=', False)]"/>
+                <filter name="auto_closed" string="Closed Automatically" domain="[('auto_closed', '=', True)]"/>
+                <separator/>
+                <filter name="breakdown" string="Breakdown" domain="[('maintenance_type', '!=', 'preventive')]"/>
+                <filter name="planned" string="Planned Work" domain="[('maintenance_type', '=', 'preventive')]"/>
+                <separator/>
+                <filter name="date_start" string="Stopped" date="date_start"/>
+                <group>
+                    <filter name="group_equipment" string="Equipment" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_type" string="Maintenance Type" context="{'group_by': 'maintenance_type'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date_start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_maintenance_stop" model="ir.actions.act_window">
+        <field name="name">Machine Stops</field>
+        <field name="res_model">dnw.maintenance.stop</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No machine stops yet</p>
+            <p>Open a maintenance request for a machine and press <b>Machine Stopped</b>.</p>
+        </field>
+    </record>
+
+    <record id="action_downtime_dashboard" model="ir.actions.client">
+        <field name="name">Equipment Downtime</field>
+        <field name="tag">dnw_maintenance_downtime.dashboard</field>
+        <field name="path">equipment-downtime</field>
+    </record>
+
+    <menuitem id="menu_downtime_dashboard" name="Equipment Downtime" parent="maintenance.maintenance_reporting"
+              action="action_downtime_dashboard" groups="maintenance.group_equipment_manager" sequence="5"/>
+    <menuitem id="menu_maintenance_stop" name="Machine Stops" parent="maintenance.maintenance_reporting"
+              action="action_maintenance_stop" groups="maintenance.group_equipment_manager" sequence="6"/>
+</odoo>

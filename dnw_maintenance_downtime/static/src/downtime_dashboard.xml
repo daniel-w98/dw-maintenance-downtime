@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dnw_maintenance_downtime.Dashboard">
+        <Layout display="display" className="'dnw_downtime o_action'">
+            <div class="container-fluid py-3">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <div class="btn-group" role="group" aria-label="Period">
+                        <button t-foreach="periods" t-as="period" t-key="period.id" type="button" class="btn btn-secondary"
+                                t-att-class="{ active: filters.period === period.id }" t-on-click="() => this.setPeriod(period.id)"
+                                t-esc="period.label"/>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="date" class="form-control w-auto" aria-label="From" t-att-value="filters.from" t-att-max="today"
+                               t-on-change="(ev) => this.setDate('from', ev.target.value)"/>
+                        <span>to</span>
+                        <input type="date" class="form-control w-auto" aria-label="To" t-att-value="filters.to" t-att-max="today"
+                               t-on-change="(ev) => this.setDate('to', ev.target.value)"/>
+                    </div>
+                    <select t-if="state.data.categories.length" class="form-select w-auto" aria-label="Category"
+                            t-on-change="(ev) => this.setCategory(ev.target.value)">
+                        <option value="">All Categories</option>
+                        <option t-foreach="state.data.categories" t-as="category" t-key="category.id" t-att-value="category.id"
+                                t-att-selected="category.id === filters.categoryId" t-esc="category.name"/>
+                    </select>
+                </div>
+
+                <div t-if="!state.data.records_since" class="dnw_card p-4 text-center">
+                    <h3>No machine stops yet</h3>
+                    <p class="mb-0 text-muted">Open a maintenance request for a machine and press <b>Machine Stopped</b>. Press <b>Working Again</b> when it runs.</p>
+                </div>
+                <t t-else="">
+                    <div class="dnw_card mb-3" t-att-class="{ 'dnw_stopped': state.data.stopped_now.length }">
+                        <div class="p-3 fw-bold">
+                            <t t-if="state.data.stopped_now.length">
+                                <i class="fa fa-exclamation-triangle text-danger me-2" role="img" aria-label="Warning"/>Stopped Now (<t t-esc="machinesStopped"/>)
+                            </t>
+                            <t t-else=""><i class="fa fa-check text-success me-2" role="img" aria-label="Good"/>No machine is stopped now</t>
+                        </div>
+                        <button t-foreach="state.data.stopped_now" t-as="stop" t-key="stop.id" type="button"
+                                class="dnw_row d-flex flex-wrap gap-2 w-100 px-3 py-2 text-start" t-on-click="() => this.openRequest(stop)">
+                            <span class="fw-bold" t-esc="stop.equipment"/>
+                            <span class="text-muted flex-grow-1" t-esc="stop.request"/>
+                            <span class="text-muted">since <t t-esc="since(stop.date_start)"/></span>
+                            <span class="fw-bold" t-esc="hours(stop.hours)"/>
+                        </button>
+                    </div>
+
+                    <div class="dnw_tiles mb-3">
+                        <div t-foreach="tiles" t-as="tile" t-key="tile.field" class="dnw_card p-3" t-att-title="tile.help">
+                            <div class="text-muted" t-esc="tile.label"/>
+                            <div class="dnw_value" t-esc="tile.value"/>
+                            <div t-if="tile.before !== false" class="text-muted small">before: <t t-esc="tile.before"/></div>
+                        </div>
+                    </div>
+
+                    <div class="dnw_card">
+                        <div class="d-flex flex-wrap align-items-center gap-3 p-3">
+                            <span class="fw-bold flex-grow-1">Machines</span>
+                            <span><i class="dnw_dot dnw_breakdown"/>Breakdown <t t-esc="hours(state.data.total.breakdown)"/></span>
+                            <span><i class="dnw_dot dnw_planned"/>Planned work <t t-esc="hours(state.data.total.planned)"/></span>
+                            <button type="button" class="btn btn-link p-0" t-on-click="() => this.openStops()">All Stops</button>
+                        </div>
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Machine</th>
+                                    <th class="dnw_bars">Downtime</th>
+                                    <th class="text-end">Hours</th>
+                                    <th class="text-end d-none d-md-table-cell">Breakdown Hours</th>
+                                    <th class="text-end d-none d-md-table-cell">Planned Hours</th>
+                                    <th class="text-end">Availability</th>
+                                    <th class="text-end d-none d-md-table-cell">Breakdowns</th>
+                                    <th class="text-end d-none d-md-table-cell">MTTR</th>
+                                    <th class="text-end d-none d-md-table-cell">MTBF</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.equipment" t-as="line" t-key="line.id" class="cursor-pointer" t-on-click="() => this.openStops(line)">
+                                    <td><a href="#" t-on-click.prevent.stop="() => this.openStops(line)" t-esc="line.name"/><div t-if="line.category" class="text-muted small" t-esc="line.category"/></td>
+                                    <td class="dnw_bars align-middle">
+                                        <div class="d-flex" t-attf-title="Breakdown {{hours(line.breakdown)}}, planned work {{hours(line.planned)}}">
+                                            <div t-if="line.breakdown" class="dnw_bar dnw_breakdown" t-att-style="width(line.breakdown)"/>
+                                            <div t-if="line.planned" class="dnw_bar dnw_planned" t-att-style="width(line.planned)"/>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" t-esc="number(line.downtime)"/>
+                                    <td class="text-end d-none d-md-table-cell" t-esc="number(line.breakdown)"/>
+                                    <td class="text-end d-none d-md-table-cell" t-esc="number(line.planned)"/>
+                                    <td class="text-end" t-esc="percent(line.availability)"/>
+                                    <td class="text-end d-none d-md-table-cell" t-esc="line.failures"/>
+                                    <td class="text-end d-none d-md-table-cell" t-esc="hours(line.mttr)"/>
+                                    <td class="text-end d-none d-md-table-cell" t-esc="hours(line.mtbf)"/>
+                                </tr>
+                                <tr t-if="!state.data.equipment.length"><td colspan="9" class="text-muted">No machine was in use in this period, or no stops were recorded yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="text-muted small mt-3 mb-0">
+                        All hours count 24 hours a day, nights and weekends included. The first stop was recorded on <t t-esc="date(state.data.records_since)"/>, time before that day is not counted.
+                        <t t-if="state.data.previous">"Before" is <t t-esc="previousPeriod"/>.</t>
+                        <br/>MTTR is the average time from the stop until the machine worked again, waiting for parts included. MTBF is the average running time per breakdown.
+                    </p>
+                </t>
+            </div>
+        </Layout>
+    </t>
+</templates>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_maintenance_request_form" model="ir.ui.view">
+        <field name="name">maintenance.request.form.downtime</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="dnw_is_stopped" invisible="1"/>
+                <button name="action_dnw_stopped" type="object" string="Machine Stopped"
+                        invisible="dnw_is_stopped or not equipment_id or done or archive"/>
+                <button name="action_dnw_working" type="object" string="Working Again" class="btn-primary"
+                        invisible="not dnw_is_stopped"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Machine Stops" name="dnw_stops" invisible="not equipment_id and not dnw_stop_ids">
+                    <field name="dnw_stop_ids">
+                        <list editable="bottom" decoration-danger="not date_end">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="hours" string="Hours" invisible="not date_end"/>
+                            <field name="auto_closed"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_maintenance_request_kanban" model="ir.ui.view">
+        <field name="name">maintenance.request.kanban.downtime</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='archive']" position="after">
+                <field name="dnw_is_stopped"/>
+            </xpath>
+            <xpath expr="//footer" position="before">
+                <span class="badge text-bg-danger align-self-start" invisible="not dnw_is_stopped">Machine Stopped</span>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_maintenance_request_search" model="ir.ui.view">
+        <field name="name">maintenance.request.search.downtime</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='high_priority']" position="after">
+                <separator/>
+                <filter string="Machine Stopped" name="dnw_stopped" domain="[('dnw_is_stopped', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_maintenance_equipment_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.downtime</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_dnw_open_stops" type="object" class="oe_stat_button" icon="fa-clock-o"
+                        groups="maintenance.group_equipment_manager">
+                    <field name="dnw_hours_30" widget="statinfo" string="Hours Down, 30 Days"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
