@@ -8,7 +8,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import format_datetime
 
 # Cancelled requests are not counted anywhere.
-COUNTED = [("request_id.archive", "=", False)]
+COUNTED = [("request_id.state", "!=", "cancelled")]
 CLOCK_DIFFERENCE = timedelta(minutes=1)
 
 
@@ -99,7 +99,7 @@ class DnwMaintenanceStop(models.Model):
     @api.constrains("request_id", "date_end")
     def _check_one_open(self):
         requests = self.filtered(lambda stop: not stop.date_end).request_id
-        if any(request.stage_id.done or request.archive for request in requests):
+        if any(request.state in ("done", "cancelled") for request in requests):
             raise ValidationError(_("This request is finished or cancelled. Enter when the machine worked again."))
         if requests and self.sudo()._read_group(
             [("request_id", "in", requests.ids), ("date_end", "=", False)],
@@ -281,7 +281,7 @@ class DnwMaintenanceStop(models.Model):
     def _dnw_categories(self):
         groups = self.env["maintenance.equipment"]._read_group(
             [("category_id", "!=", False)], ["category_id"])
-        categories = self.env["maintenance.equipment.category"].union(*(group[0] for group in groups))
+        categories = self.env["maintenance.equipment.category"].union(group[0] for group in groups)
         return sorted(
             ({"id": category.id, "name": category.name} for category in categories.sudo()),
             key=lambda category: category["name"].lower())

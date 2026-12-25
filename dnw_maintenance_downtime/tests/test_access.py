@@ -16,8 +16,8 @@ class TestAccess(DowntimeCase):
     def test_own_request_buttons(self):
         """Owner, technician and follower can do everything, without following the machine."""
         machine = self._machine()
-        for field in ("owner_user_id", "user_id", "follower"):
-            vals = {field: self.worker.id} if field != "follower" else {}
+        for field in ("owner_user_id", "user_ids", "follower"):
+            vals = {"owner_user_id": {field: self.worker.id}, "user_ids": {field: self.worker.ids}}.get(field, {})
             request = self._request(machine, **vals)
             if field == "follower":
                 request.message_subscribe(partner_ids=self.worker.partner_id.ids)
@@ -30,7 +30,7 @@ class TestAccess(DowntimeCase):
             self.assertEqual(stop.read(["hours"])[0]["hours"], 124)
             stop.unlink()
             mine.action_dnw_stopped()
-            mine.stage_id = self.done_stage
+            mine.state = "done"
             self.assertTrue(mine.dnw_stop_ids.auto_closed)
 
     def test_stranger(self):

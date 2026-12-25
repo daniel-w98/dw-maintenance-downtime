@@ -1,20 +1,22 @@
-# Equipment Downtime: test report for Odoo 19
+# Equipment Downtime: test report for Odoo 20
 
-Date: 25 December 2026. Odoo 19.0, Community and Enterprise. Module version 19.0.1.0.0.
+Date: 25 December 2026. Odoo 20.0, Community and Enterprise. Module version 20.0.1.0.0.
 
 **Result: no serious problem is open.** No maintenance manager outside our team has reviewed the screen yet.
 
 ## Automatic tests
 
-There are 43 tests. They cover the two buttons, times, overlapping stops, periods, time zones, scrapped and archived machines, cancelled and recurring requests, companies and access. One test makes random stops and compares every figure with a separate calculation.
+There are 45 tests. They cover the two buttons, times, overlapping stops, periods, time zones, scrapped and archived machines, cancelled and recurring requests, companies and access. One test makes random stops and compares every figure with a separate calculation.
 
-| Database | Failed | Skipped |
-|---|---|---|
-| Community with the related apps | 0 | 0 |
-| Enterprise with the related apps | 0 | 0 |
-| Only this module and what it needs | 0 | 0 |
+Every run used a new database, installed the module and ran its tests.
 
-The module was also removed again after each run, without errors.
+| Database | Failed |
+|---|---|
+| Community, only this module and what it needs | 0 |
+| Community with many apps | 0 |
+| Enterprise with many apps | 0 |
+
+Removing the module on Odoo 20. On Community: installed alone, updated, uninstalled and installed again without errors. A comparison of tables, fields, views, menus and scheduled actions before and after showed no leftovers.
 
 ## A month in a factory
 
@@ -22,17 +24,14 @@ A tester worked out by hand the figures of 6 machines and about 25 requests, wit
 
 ## Screens
 
-Tested in the browser with scripts on the demo company, pictures checked.
+Clicked through in a browser on the Odoo 20 demo company, without errors.
 
 | Case | Community | Enterprise |
 |---|---|---|
 | The screen, all four periods, category filter | Pass | Pass |
-| A click on a machine opens its stops, back keeps the filters | Pass | Pass |
-| **Working Again**, **Machine Stopped**, finish and reopen a request, as a technician | Pass | Pass |
-| Badge on the request card, button on the equipment | Pass | Pass |
-| Typing a year, a date in the future | Pass | Pass |
-| Phone width, no sideways scroll | Pass | Pass |
-| A user without the right **Equipment Manager** cannot open the screen | Pass | Pass |
+| A click on a machine opens its stops, back keeps the filter | Pass | Pass |
+| A request with the tab **Machine Stops** | Pass | Pass |
+| Phone width, no sideways scroll | Pass | Not tested |
 
 ## Other checks, on Odoo 19
 
@@ -59,3 +58,5 @@ Tested in the browser with scripts on the demo company, pictures checked.
 
 - Right to left languages.
 - A real company database with years of history.
+- Upgrade of an Odoo 19 database with data to Odoo 20.
+- Speed on Odoo 20.

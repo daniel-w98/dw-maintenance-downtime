@@ -18,7 +18,7 @@ class MaintenanceRequest(models.Model):
         for request in self:
             if not request.equipment_id:
                 raise UserError(_("Choose the equipment first."))
-            if request.stage_id.done or request.archive:
+            if request.state in ("done", "cancelled"):
                 raise UserError(_("This request is finished or cancelled."))
             if request.dnw_is_stopped:
                 raise UserError(_("The machine is already marked as stopped."))
@@ -36,8 +36,8 @@ class MaintenanceRequest(models.Model):
     def write(self, vals):
         """A finished or cancelled request ends its open stop."""
         result = super().write(vals)
-        if "stage_id" in vals or "archive" in vals:
-            finished = self.filtered(lambda request: request.stage_id.done or request.archive)
+        if "stage_id" in vals or "state" in vals:
+            finished = self.filtered(lambda request: request.state in ("done", "cancelled"))
             # sudo: automatic result of a change the user was allowed to make.
             finished.sudo().dnw_stop_ids.filtered(lambda stop: not stop.date_end)._dnw_close(auto_closed=True)
         return result

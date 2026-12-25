@@ -1,4 +1,4 @@
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { deserializeDateTime, formatDate } from "@web/core/l10n/dates";
 import { localization } from "@web/core/l10n/localization";
 import { _t } from "@web/core/l10n/translation";
@@ -8,14 +8,14 @@ import { useService } from "@web/core/utils/hooks";
 import { useSetupAction } from "@web/search/action_hook";
 import { Layout } from "@web/search/layout";
 import { formatFloat } from "@web/views/fields/formatters";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const { DateTime } = luxon;
 
 export class DowntimeDashboard extends Component {
     static template = "dnw_maintenance_downtime.Dashboard";
     static components = { Layout };
-    static props = { ...standardActionServiceProps };
+    props = useProps(standardActionServiceProps);
 
     setup() {
         this.orm = useService("orm");
@@ -29,10 +29,10 @@ export class DowntimeDashboard extends Component {
             { id: "year", label: _t("This Year") },
         ];
         // props.state is set when the user comes back from the list of stops
-        this.filters = useState({
+        this.filters = proxy({
             ...(this.props.state?.filters || { period: "month", categoryId: false, ...this.getDates("month") }),
         });
-        this.state = useState({ data: null });
+        this.state = proxy({ data: null });
         useSetupAction({ getLocalState: () => ({ filters: { ...this.filters } }) });
         onWillStart(() => this.load());
     }

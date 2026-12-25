@@ -19,8 +19,7 @@ class DowntimeCase(TransactionCase):
         cls.manager = cls._user("dnw_manager", "maintenance.group_equipment_manager")
         cls.category = cls.env["maintenance.equipment.category"].create({"name": "Presses", "company_id": cls.company.id})
         cls.team = cls.env["maintenance.team"].create({"name": "Team", "company_id": cls.company.id})
-        cls.done_stage = cls.env["maintenance.stage"].search([("done", "=", True)], limit=1)
-        cls.new_stage = cls.env["maintenance.stage"].search([("done", "=", False)], limit=1)
+        cls.new_stage = cls.env["maintenance.stage"].search([], limit=1)
 
     def setUp(self):
         super().setUp()
@@ -44,7 +43,7 @@ class DowntimeCase(TransactionCase):
         team = self.team
         if company != team.company_id:
             team = self.env["maintenance.team"].create({"name": "Team", "company_id": company.id})
-        vals = dict({"name": "Broken", "owner_user_id": self.manager.id, "user_id": False}, **vals)
+        vals = dict({"name": "Broken", "owner_user_id": self.manager.id, "user_ids": False}, **vals)
         owner = vals.pop("owner_user_id")
         request = self.env["maintenance.request"].create(dict(
             vals, equipment_id=machine.id if machine else False, maintenance_type=kind,

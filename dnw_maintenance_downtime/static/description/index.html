@@ -2,7 +2,7 @@
 <img src="icon.png" alt="DW icon" width="64" height="64" style="margin-bottom:12px"/>
 <h1 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:34px; font-weight:600; color:#141821; margin:0 0 8px 0">Equipment Downtime</h1>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; margin:0 0 12px 0">See which machine stood still, how long and how often. Two buttons on the maintenance request record it.</p>
-<p style="margin:0 0 8px 0"><span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 19</span>
+<p style="margin:0 0 8px 0"><span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 20</span>
 <span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Community and Enterprise</span>
 <span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Free, LGPL-3</span></p>
 <img src="01_dashboard_ee.png" alt="Enterprise: the downtime screen with figures and one row per machine" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
@@ -10,12 +10,12 @@
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">No time for when the machine stopped</h3>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">A maintenance request in Odoo has no field for when the machine stopped and when it worked again.</p>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">A repair on the same day counts as zero</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Odoo counts repair time in whole calendar days, from the request date to the close date.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Odoo counts repair time in whole calendar days, from the planned date to the close date.</p>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Planned work is not counted</h3>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Preventive maintenance never counts in MTTR and MTBF, also if the machine stood still.</p>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">How it works</h2>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">1. Machine Stopped, Working Again</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Press the two buttons on the maintenance request. You can change the times. A finished or cancelled request ends an open stop and marks it Closed Automatically.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Press the two buttons on the maintenance request. You can change the times. A request that is Done or cancelled ends an open stop and marks it Closed Automatically.</p>
 <img src="02_request_ce.png" alt="Community: a maintenance request with the list of machine stops" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">2. Open the screen</h3>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Maintenance &gt; Reporting &gt; Equipment Downtime shows what is stopped now, five figures with the period before, and each machine with a bar for breakdown and planned work.</p>
@@ -72,7 +72,7 @@
 <ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px">Hours count 24 hours a day. Working schedules and shifts are not used.</li>
 <li style="margin-bottom:6px">The numbers are only as good as the taps on the two buttons.</li>
-<li style="margin-bottom:6px">This version is for Odoo 19.</li>
+<li style="margin-bottom:6px">This version is for Odoo 20.</li>
 <li style="margin-bottom:6px">There is no history from before installation.</li>
 <li style="margin-bottom:6px">Work center requests in Enterprise have no equipment and are not used.</li>
 <li style="margin-bottom:6px">The list and pivot of stops count overlapping stops twice. The screen does not.</li>
@@ -90,7 +90,7 @@
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Somebody forgot to press Working Again. What now?</h3>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Change the time in the list Machine Stops on the request.</p>
 <h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Why is the MTTR on the equipment different?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">That is Odoo's own figure, in days, from the request date to the close date. This module counts the hours of the stops.</p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">That is Odoo's own figure, in days, from the planned date to the close date. This module counts the hours of the stops.</p>
 <h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">About</h2>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Free help by email with a problem in this module: <a href="mailto:hello@danielwidjojo.dev" style="color:#1d4ed8">hello@danielwidjojo.dev</a></p>
 <p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; margin:0 0 12px 0">Need something like this for your company? Write to me.</p>

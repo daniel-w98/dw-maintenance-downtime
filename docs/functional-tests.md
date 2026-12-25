@@ -22,8 +22,8 @@ Requirements: R1
 
 ### FT-EDT-02 No equipment (negative)
 Requirements: R1
-- Steps: make a request without equipment.
-- Expected: no button **Machine Stopped** and no tab **Machine Stops**.
+- Steps: start a new request and do not choose equipment. Look at the form, then save.
+- Expected: no button **Machine Stopped** and no tab **Machine Stops**. Odoo 20 does not save the form without equipment.
 
 ### FT-EDT-03 Worked example
 Requirements: R2, R6, R7
@@ -50,9 +50,9 @@ Requirements: R3
 - Steps: add a stop with **Working Again** before **Stopped**. Then a stop that starts tomorrow. Then a stop without end, save, and add a second stop without end.
 - Expected: each is refused: "The machine cannot work again before it stopped.", "A stop cannot be in the future.", "This request already has a stop that is not finished."
 
-### FT-EDT-08 Finished request closes the stop
+### FT-EDT-08 Done request closes the stop
 Requirements: R4, R12
-- Steps: press **Machine Stopped**. Move the request to **Repaired**. Then move it back to **In Progress**.
+- Steps: press **Machine Stopped**. Set the state of the request to **Done** (next to the priority). Then set it back to **In Progress**.
 - Expected: the stop has an end time and **Closed Automatically** is ticked. The request has a close date as without the module. Moving back changes no stop.
 
 ### FT-EDT-09 Cancelled request
@@ -68,7 +68,7 @@ Requirements: R2, R4
 ### FT-EDT-11 Recurring request
 Requirements: R4, R12
 - Setup: a preventive request with **Recurrent** on, every 1 week.
-- Steps: press **Machine Stopped**, then move the request to **Repaired**.
+- Steps: press **Machine Stopped**, then set the state of the request to **Done**.
 - Expected: exactly one new request. It has no stops. The old stop is closed.
 
 ### FT-EDT-12 Stopped now
@@ -88,7 +88,7 @@ Requirements: Rules
 
 ### FT-EDT-15 Normal user
 Requirements: R10, R11
-- Setup: a user without the right **Equipment Manager**. Make them **Responsible** of one request.
+- Setup: a user without the right **Equipment Manager**. Add them to the **Assignees** of one request.
 - Steps: log in as this user. Open the request. Press **Machine Stopped** and **Working Again**. Look at the menu **Reporting**.
 - Expected: the buttons work. There is no menu **Equipment Downtime** and no menu **Machine Stops**. The user does not see stops of requests that they cannot see.
 
@@ -115,4 +115,4 @@ Requirements: R6
 ### FT-EDT-20 Equipment removed (negative)
 Requirements: R1
 - Steps: open a request with a stop. Remove the equipment and save.
-- Expected: refused: "This request has machine stops. Delete them before you remove the equipment." The tab **Machine Stops** stays visible.
+- Expected: Odoo 20 does not save the form without equipment.

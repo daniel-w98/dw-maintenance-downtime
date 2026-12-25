@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 01:56+0000\n"
-"PO-Revision-Date: 2026-12-25 01:56+0000\n"
+"POT-Creation-Date: 2026-12-25 07:03+0000\n"
+"PO-Revision-Date: 2026-12-25 07:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -187,6 +187,7 @@ msgstr ""
 
 #. module: dnw_maintenance_downtime
 #: model:ir.actions.client,name:dnw_maintenance_downtime.action_downtime_dashboard
+#: model:ir.module.module,shortdesc:base.module_dnw_maintenance_downtime
 #: model:ir.ui.menu,name:dnw_maintenance_downtime.menu_downtime_dashboard
 msgid "Equipment Downtime"
 msgstr ""
@@ -396,6 +397,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/dnw_maintenance_downtime/static/src/downtime_dashboard.xml:0
 msgid "Planned work"
+msgstr ""
+
+#. module: dnw_maintenance_downtime
+#: model:ir.module.module,summary:base.module_dnw_maintenance_downtime
+msgid ""
+"Record when a machine stops and works again, and see downtime, availability,"
+" MTTR and MTBF in hours"
 msgstr ""
 
 #. module: dnw_maintenance_downtime

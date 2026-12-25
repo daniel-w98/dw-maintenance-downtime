@@ -1,6 +1,6 @@
 {
     "name": "Equipment Downtime",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Record when a machine stops and works again, and see downtime, availability, MTTR and MTBF in hours",
     "category": "Supply Chain/Maintenance",
     "author": "Daniel Widjojo",
@@ -9,8 +9,7 @@
     "license": "LGPL-3",
     "depends": ["maintenance"],
     "data": [
-        "security/ir.model.access.csv",
-        "security/rules.xml",
+        "security/ir.access.csv",
         "views/maintenance_stop_views.xml",
         "views/maintenance_views.xml",
     ],

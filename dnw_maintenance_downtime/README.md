@@ -1,6 +1,6 @@
 # Equipment Downtime
 
-Record when a machine stops and works again, and see downtime, availability, MTTR and MTBF in hours. Odoo 19, Community and Enterprise. Needs only the Maintenance app.
+Record when a machine stops and works again, and see downtime, availability, MTTR and MTBF in hours. Odoo 20, Community and Enterprise. Needs only the Maintenance app.
 
 It adds its own records. It does not change Odoo's MTBF and MTTR.
 
@@ -8,7 +8,7 @@ It adds its own records. It does not change Odoo's MTBF and MTTR.
 
 - Buttons **Machine Stopped** and **Working Again** on a maintenance request.
 - A list **Machine Stops** on the request, with times that you can change.
-- Finishing or cancelling the request ends an open stop and marks it **Closed Automatically**.
+- Setting the request to **Done** or cancelling it ends an open stop and marks it **Closed Automatically**.
 - A badge and a filter **Machine Stopped** on the requests.
 - A button **Hours Down, 30 Days** on the equipment.
 - A screen **Maintenance > Reporting > Equipment Downtime**.
@@ -53,7 +53,7 @@ The table has one row per machine, the longest downtime first. The bar is orange
 
 - One model, `dnw.maintenance.stop`, linked to the maintenance request. Deleting a request deletes its stops.
 - The figures are calculated in one method, `get_dashboard`. The screen only shows them.
-- Access follows the maintenance request: owner, responsible and followers. Equipment Managers see all stops of their companies.
+- Access follows the maintenance request: owner, assignees and followers. Equipment Managers see all stops of their companies.
 
 ## Tests
 

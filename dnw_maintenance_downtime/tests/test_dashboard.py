@@ -86,7 +86,7 @@ class TestDashboard(DowntimeCase):
     def test_type_and_cancelled(self):
         machine = self._machine()
         self._stop(self._request(machine, False), "2026-11-10 00:00:00", "2026-11-10 02:00:00")
-        cancelled = self._request(machine, archive=True)
+        cancelled = self._request(machine, state="cancelled")
         self._stop(cancelled, "2026-11-01 00:00:00", "2026-11-10 12:00:00")
         data = self._dashboard("2026-11-10", "2026-11-10")
         self._assert_figures(data["total"], downtime=2, breakdown=2, planned=0, failures=1)
@@ -245,9 +245,9 @@ class TestDashboard(DowntimeCase):
             return self.cr.sql_log_count - before
 
         few = count(2)
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         count(1)
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         self.assertLessEqual(count(20), few)
 
     def test_random(self):
@@ -275,7 +275,7 @@ class TestDashboard(DowntimeCase):
                 end = False
             request = self._request(machines[index], kind)
             stop = self._stop(request, start, end)
-            request.archive = cancelled
+            request.state = "cancelled" if cancelled else "normal"
             if cancelled and not end:
                 end = now
             stops.append((stop.id, index, kind, cancelled, start, end))

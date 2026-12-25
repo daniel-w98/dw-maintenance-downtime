@@ -1,6 +1,6 @@
 # Equipment Downtime: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 20, Community and Enterprise. Free, LGPL-3.
 
 ## What it does
 
@@ -18,7 +18,7 @@ The screen is under **Maintenance > Reporting > Equipment Downtime**. You need t
 
 The tab **Machine Stops** shows each stop. If you pressed late, change the time there. You can also add a stop by hand. A request can have more than one stop.
 
-If you move the request to a finished stage (also Scrap) or press **Cancel**, an open stop ends at that moment. It is marked **Closed Automatically**. Check these times, because the machine may have started earlier. If you change the end time by hand, the mark goes away. **Reopen Request** does not change old stops.
+If you set the state of the request to **Done** (next to the priority) or press **Cancel**, an open stop ends at that moment. Moving the request to another stage, for example Repaired, does not end it. It is marked **Closed Automatically**. Check these times, because the machine may have started earlier. If you change the end time by hand, the mark goes away. **Reopen Request** does not change old stops.
 
 A request with a stopped machine has the red badge **Machine Stopped** on its card. The filter **Machine Stopped** shows only these requests.
 
@@ -97,7 +97,7 @@ No. Then the request adds no downtime and is not a breakdown.
 Not on the screen and not on the equipment button. Their stops stay in the list **Machine Stops**.
 
 **Why is Odoo's MTTR on the equipment different?**
-Odoo counts whole days from request date to close date, and only finished corrective requests. This module counts the hours of the stops.
+Odoo counts whole days from the planned date to the close date, and only corrective requests that are Done. This module counts the hours of the stops.
 
 **Why can I not see last year?**
 There are no records from before you installed the module.

@@ -11,7 +11,7 @@ class MaintenanceEquipment(models.Model):
     dnw_stop_ids = fields.One2many("dnw.maintenance.stop", "equipment_id", string="Stops")
     dnw_hours_30 = fields.Float("Downtime, Last 30 Days", compute="_compute_dnw_hours_30")
 
-    @api.depends("scrap_date", "dnw_stop_ids.date_start", "dnw_stop_ids.date_end", "dnw_stop_ids.request_id.archive")
+    @api.depends("scrap_date", "dnw_stop_ids.date_start", "dnw_stop_ids.date_end", "dnw_stop_ids.request_id.state")
     @api.depends_context("uid", "allowed_company_ids", "tz")
     def _compute_dnw_hours_30(self):
         """Overlapping stops count once, as on the Downtime screen."""

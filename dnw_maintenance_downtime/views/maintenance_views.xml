@@ -8,7 +8,7 @@
             <xpath expr="//header" position="inside">
                 <field name="dnw_is_stopped" invisible="1"/>
                 <button name="action_dnw_stopped" type="object" string="Machine Stopped"
-                        invisible="dnw_is_stopped or not equipment_id or done or archive"/>
+                        invisible="dnw_is_stopped or not equipment_id or state in ('done', 'cancelled')"/>
                 <button name="action_dnw_working" type="object" string="Working Again" class="btn-primary"
                         invisible="not dnw_is_stopped"/>
             </xpath>
@@ -28,11 +28,11 @@
     </record>
 
     <record id="view_maintenance_request_kanban" model="ir.ui.view">
-        <field name="name">maintenance.request.kanban.downtime</field>
+        <field name="name">maintenance.request.card.downtime</field>
         <field name="model">maintenance.request</field>
-        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_kanban"/>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_card"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='archive']" position="after">
+            <xpath expr="//templates" position="before">
                 <field name="dnw_is_stopped"/>
             </xpath>
             <xpath expr="//footer" position="before">
@@ -59,7 +59,7 @@
         <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_dnw_open_stops" type="object" class="oe_stat_button" icon="fa-clock-o"
+                <button name="action_dnw_open_stops" type="object" class="oe_stat_button" icon="schedule"
                         groups="maintenance.group_equipment_manager">
                     <field name="dnw_hours_30" widget="statinfo" string="Hours Down, 30 Days"/>
                 </button>

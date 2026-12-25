@@ -51,7 +51,7 @@ class TestStop(DowntimeCase):
     def test_no_open_stop_on_finished_request(self):
         """A forgotten stop can be added later, but only with its end."""
         request = self._request(self._machine())
-        request.stage_id = self.done_stage
+        request.state = "done"
         with self.assertRaises(ValidationError), self.cr.savepoint():
             self._stop(request, "2026-12-20 08:00:00")
         stop = self._stop(request, "2026-12-20 08:00:00", "2026-12-20 10:00:00")
@@ -92,19 +92,19 @@ class TestStop(DowntimeCase):
         with self.assertRaises(UserError):
             self._request(None).action_dnw_stopped()
         with self.assertRaises(UserError):
-            self._request(stop.equipment_id, stage_id=self.done_stage.id).action_dnw_stopped()
+            self._request(stop.equipment_id, state="done").action_dnw_stopped()
         with self.assertRaises(UserError):
-            self._request(stop.equipment_id, archive=True).action_dnw_stopped()
+            self._request(stop.equipment_id, state="cancelled").action_dnw_stopped()
 
-    def test_done_stage_closes(self):
+    def test_done_closes(self):
         request = self._request(self._machine())
         stop = self._stop(request, "2026-12-20 08:00:00")
-        request.stage_id = self.done_stage
+        request.state = "done"
         self.assertEqual(stop.date_end, self._time("2026-12-25 12:00:00"))
         self.assertTrue(stop.auto_closed)
         self.assertFalse(request.dnw_is_stopped)
         self.assertEqual(str(request.close_date), "2026-12-25")
-        request.stage_id = self.new_stage
+        request.state = "normal"
         self.assertEqual(stop.date_end, self._time("2026-12-25 12:00:00"), "Reopen changes no stop")
         self.assertEqual(len(request.dnw_stop_ids), 1)
         stop.date_end = "2026-12-20 10:00:00"
@@ -113,13 +113,13 @@ class TestStop(DowntimeCase):
     def test_other_writes_keep_open(self):
         request = self._request(self._machine())
         stop = self._stop(request, "2026-12-20 08:00:00")
-        request.write({"name": "New name", "stage_id": self.new_stage.id, "archive": False})
+        request.write({"name": "New name", "stage_id": self.new_stage.id, "state": "normal"})
         self.assertFalse(stop.date_end)
 
     def test_cancel_closes(self):
         request = self._request(self._machine())
         stop = self._stop(request, "2026-12-20 08:00:00")
-        request.archive_equipment_request()
+        request.cancel_equipment_request()
         self.assertTrue(stop.date_end)
         self.assertTrue(stop.auto_closed)
         request.reset_equipment_request()
@@ -132,7 +132,7 @@ class TestStop(DowntimeCase):
             schedule_date="2026-12-25 08:00:00")
         stop = self._stop(request, "2026-12-25 08:00:00")
         before = self.env["maintenance.request"].search([("equipment_id", "=", machine.id)])
-        request.stage_id = self.done_stage
+        request.state = "done"
         new = self.env["maintenance.request"].search([("equipment_id", "=", machine.id)]) - before
         self.assertEqual(len(new), 1)
         self.assertFalse(new.dnw_stop_ids)
@@ -159,7 +159,7 @@ class TestStop(DowntimeCase):
         self._stop(machine, "2026-11-25 10:00:00", "2026-11-25 14:00:00")
         self._stop(machine, "2026-11-01 10:00:00", "2026-11-01 14:00:00")
         self._stop(machine, "2026-12-25 11:00:00")
-        cancelled = self._request(machine, archive=True)
+        cancelled = self._request(machine, state="cancelled")
         self._stop(cancelled, "2026-12-22 10:00:00", "2026-12-22 14:00:00")
         self.assertAlmostEqual(machine.with_user(self.manager).dnw_hours_30, 6 + 2 + 1)
         other = self._machine("Idle")

@@ -1,6 +1,6 @@
 # Requirements: Equipment Downtime
 
-Module `dnw_maintenance_downtime`, Odoo 19, Community and Enterprise.
+Module `dnw_maintenance_downtime`, Odoo 20, Community and Enterprise.
 
 ## The problem
 
@@ -11,7 +11,7 @@ Standard Odoo shows part of the answer:
 | Standard Odoo | What is missing for the manager |
 |---|---|
 | Maintenance request | No field for when the machine stopped and when it worked again. |
-| MTTR and MTBF on the equipment | Counted in whole calendar days, from request date to close date. |
+| MTTR and MTBF on the equipment | Counted in whole calendar days, from the planned date to the close date. |
 | A repair on the same day | Counts as 0 days. |
 | Preventive maintenance | Never counted, also if the machine stood still. |
 
@@ -24,7 +24,7 @@ Two buttons on the maintenance request record the stop. One screen under **Maint
 | R1 | A request with equipment has the buttons **Machine Stopped** and **Working Again**. |
 | R2 | One request can have several stops. The times can be changed in the list **Machine Stops**. |
 | R3 | Refuse a restart before the stop, a time in the future, and a second open stop on one request. |
-| R4 | A finished or cancelled request ends its open stop and marks it **Closed Automatically**. |
+| R4 | A request that is Done or cancelled ends its open stop and marks it **Closed Automatically**. |
 | R5 | The screen shows the machines that are stopped now. |
 | R6 | It shows downtime, availability, breakdowns, MTTR and MTBF, with the period before: the same days of the month before, or the same number of days. |
 | R7 | It shows one row and a bar for each machine, split in breakdown and planned work. |

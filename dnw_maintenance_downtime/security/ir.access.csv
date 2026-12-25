@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_maintenance_stop_user,Machine stop: own requests,dnw.maintenance.stop,base.group_user,crud,"['|', '|', ('request_id.owner_user_id', '=', user.id), ('request_id.message_partner_ids', 'in', [user.partner_id.id]), ('request_id.user_ids', 'in', user.id)]"
+access_maintenance_stop_manager,Machine stop: equipment manager,dnw.maintenance.stop,maintenance.group_equipment_manager,crud,
+rule_maintenance_stop_company,Machine stop: multi-company,dnw.maintenance.stop,,crud,"[('company_id', 'in', company_ids + [False])]"
