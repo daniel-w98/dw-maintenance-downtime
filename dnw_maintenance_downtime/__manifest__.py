@@ -16,6 +16,6 @@
     "assets": {
         "web.assets_backend": ["dnw_maintenance_downtime/static/src/**/*"],
     },
-    "images": ["static/description/cover.png", "static/description/cover_screenshot.png"],
+    "images": ["static/description/cover.png"],
     "installable": True,
 }
