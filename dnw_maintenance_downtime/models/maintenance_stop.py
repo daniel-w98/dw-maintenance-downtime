@@ -111,7 +111,9 @@ class DnwMaintenanceStop(models.Model):
         """An end time changed by hand is no longer an automatic one."""
         if vals.get("request_id") and not self.env.su:
             # The write rule looks at the old request only, so check the new one here.
-            self.env["maintenance.request"].browse(vals["request_id"]).check_access("read")
+            request = self.env["maintenance.request"].browse(vals["request_id"])
+            request.check_access_rights("read")
+            request.check_access_rule("read")
         if "date_end" in vals and "auto_closed" not in vals:
             vals = dict(vals, auto_closed=False)
         return super().write(vals)

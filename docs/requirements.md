@@ -1,6 +1,6 @@
 # Requirements: Equipment Downtime
 
-Module `dnw_maintenance_downtime`, Odoo 19, Community and Enterprise.
+Module `dnw_maintenance_downtime`, Odoo 17, Community and Enterprise.
 
 ## The problem
 

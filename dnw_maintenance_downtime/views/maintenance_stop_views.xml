@@ -4,7 +4,7 @@
         <field name="name">dnw.maintenance.stop.list</field>
         <field name="model">dnw.maintenance.stop</field>
         <field name="arch" type="xml">
-            <list editable="top" decoration-danger="not date_end">
+            <tree editable="top" decoration-danger="not date_end">
                 <field name="equipment_id" readonly="1"/>
                 <field name="request_id"/>
                 <field name="maintenance_type" readonly="1"/>
@@ -14,7 +14,7 @@
                 <field name="auto_closed" width="160px" optional="show"/>
                 <field name="category_id" readonly="1" optional="hide"/>
                 <field name="company_id" readonly="1" optional="hide" groups="base.group_multi_company"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -70,7 +70,7 @@
     <record id="action_maintenance_stop" model="ir.actions.act_window">
         <field name="name">Machine Stops</field>
         <field name="res_model">dnw.maintenance.stop</field>
-        <field name="view_mode">list,pivot,graph</field>
+        <field name="view_mode">tree,pivot,graph</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No machine stops yet</p>
             <p>Open a maintenance request for a machine and press <b>Machine Stopped</b>.</p>
@@ -80,7 +80,6 @@
     <record id="action_downtime_dashboard" model="ir.actions.client">
         <field name="name">Equipment Downtime</field>
         <field name="tag">dnw_maintenance_downtime.dashboard</field>
-        <field name="path">equipment-downtime</field>
     </record>
 
     <menuitem id="menu_downtime_dashboard" name="Equipment Downtime" parent="maintenance.maintenance_reporting"

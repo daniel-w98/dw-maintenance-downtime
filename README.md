@@ -1,4 +1,4 @@
-# Equipment Downtime for Odoo 19
+# Equipment Downtime for Odoo 17
 
 See which machine stood still, how long and how often. Press **Machine Stopped** and **Working Again** on a maintenance request, and read the hours on one screen. Free and open source.
 
@@ -19,7 +19,7 @@ See which machine stood still, how long and how often. Press **Machine Stopped**
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `17.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Equipment Downtime** and press **Activate**.
 
@@ -27,7 +27,7 @@ It also installs Maintenance. Try new modules on a copy of your database first.
 
 ## Good to know
 
-- This branch is for Odoo 19. Branches `18.0` and `17.0` are for Odoo 18 and 17.
+- This branch is for Odoo 17.
 - Hours count 24 hours a day. Working schedules and shifts are not used.
 - There is no history from before installation. All limits are in the [module README](dnw_maintenance_downtime/README.md).
 

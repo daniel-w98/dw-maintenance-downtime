@@ -15,12 +15,12 @@
             <xpath expr="//notebook" position="inside">
                 <page string="Machine Stops" name="dnw_stops" invisible="not equipment_id and not dnw_stop_ids">
                     <field name="dnw_stop_ids">
-                        <list editable="bottom" decoration-danger="not date_end">
+                        <tree editable="bottom" decoration-danger="not date_end">
                             <field name="date_start"/>
                             <field name="date_end"/>
                             <field name="hours" string="Hours" invisible="not date_end"/>
                             <field name="auto_closed"/>
-                        </list>
+                        </tree>
                     </field>
                 </page>
             </xpath>
@@ -35,8 +35,8 @@
             <xpath expr="//field[@name='archive']" position="after">
                 <field name="dnw_is_stopped"/>
             </xpath>
-            <xpath expr="//footer" position="before">
-                <span class="badge text-bg-danger align-self-start" invisible="not dnw_is_stopped">Machine Stopped</span>
+            <xpath expr="//div[hasclass('o_kanban_record_body')]" position="inside">
+                <span class="badge text-bg-danger" invisible="not dnw_is_stopped">Machine Stopped</span>
             </xpath>
         </field>
     </record>

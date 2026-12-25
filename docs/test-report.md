@@ -1,6 +1,6 @@
-# Equipment Downtime: test report for Odoo 19
+# Equipment Downtime: test report for Odoo 17
 
-Date: 25 December 2026. Odoo 19.0, Community and Enterprise. Module version 19.0.1.0.0.
+Date: 25 December 2026. Odoo 17.0, Community and Enterprise. Module version 17.0.1.0.0.
 
 **Result: no serious problem is open.** No maintenance manager outside our team has reviewed the screen yet.
 
