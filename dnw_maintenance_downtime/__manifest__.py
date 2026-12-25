@@ -3,7 +3,7 @@
     "version": "17.0.1.0.0",
     "summary": "Machine downtime after a machine breakdown: record when a machine stops and works again, and see downtime, availability, MTTR and MTBF in hours",
     "category": "Manufacturing/Maintenance",
-    "author": "Daniel Widjojo",
+    "author": "Daniel Widjojo, danielwidjojo.dev",
     "website": "https://danielwidjojo.dev",
     "support": "hello@danielwidjojo.dev",
     "license": "LGPL-3",
